@@ -29,7 +29,7 @@ def product_list(request):
 
 
 def home(request):
-    products = Product.objects.all()
+    products = Product.objects.all()[:12]
     newest = Product.objects.order_by('-id')[:6]
     cheapest = Product.objects.order_by('price')[:6]
     return render(request, 'products/home.html', {'products': products, 'newest': newest, 'cheapest': cheapest})

@@ -49,14 +49,14 @@
         {% if user.is_authenticated %}
         <form class="comment-form" method="post" action="{% url 'comment_add' product.pk %}">
             {% csrf_token %}
-            <textarea name="text" rows="3" placeholder="کامنت شما درباره این محصول..." required></textarea>
+            <textarea name="text" rows="3" placeholder="کامنت شما درباره این محصول..." aria-label="متن کامنت" required></textarea>
             <button type="submit" class="add-cart-btn">ثبت کامنت</button>
         </form>
         {% else %}
         <p class="empty">برای ثبت کامنت اول <a href="{% url 'contact' %}?next={{ request.path }}">وارد شوید</a>.</p>
         {% endif %}
         {% if comments %}
-        <div class="comment-list">
+        <div>
             {% for comment in comments %}
             <div class="comment">
                 <div class="comment-head">

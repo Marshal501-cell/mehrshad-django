@@ -2,11 +2,13 @@ from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
 
+from .models import ContactMessage
+
 
 class RegisterForm(UserCreationForm):
     first_name = forms.CharField(label='نام', max_length=150)
     last_name = forms.CharField(label='نام خانوادگی', max_length=150)
-    email = forms.EmailField(label='ایمیل')
+    email = forms.EmailField(label='ایمیل', max_length=254)
 
     class Meta:
         model = User
@@ -24,3 +26,9 @@ class RegisterForm(UserCreationForm):
         if User.objects.filter(email__iexact=email).exists():
             raise forms.ValidationError('این ایمیل قبلاً ثبت شده است.')
         return email
+
+
+class ContactMessageForm(forms.ModelForm):
+    class Meta:
+        model = ContactMessage
+        fields = ('firstname', 'lastname', 'email', 'phone', 'message')

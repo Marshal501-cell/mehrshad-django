@@ -125,6 +125,7 @@
                     <form method="post" action="{% url 'contact' %}">
                         {% csrf_token %}
                         <input type="hidden" name="form_type" value="register">
+                        <input type="hidden" name="next" value="{{ next_url }}">
                         <mdui-text-field
                             label="نام کاربری"
                             name="{{ register_form.username.html_name }}"
@@ -199,11 +200,15 @@
                         اطلاعات شما با موفقیت ثبت شد.
                     </div>
                     {% endif %}
-                    <form method="post" action="/contact/">
+                    {% if contact_error %}
+                    <div class="error-message">{{ contact_error }}</div>
+                    {% endif %}
+                    <form method="post" action="{% url 'contact' %}">
                         {% csrf_token %}
+                        <input type="hidden" name="form_type" value="contact">
                         <mdui-text-field
                             label="نام"
-                            name="first_name"
+                            name="firstname"
                             variant="outlined"
                             class="full-width-field"
                             clearable
@@ -212,7 +217,7 @@
 
                         <mdui-text-field
                             label="نام خانوادگی"
-                            name="last_name"
+                            name="lastname"
                             variant="outlined"
                             class="full-width-field"
                             clearable

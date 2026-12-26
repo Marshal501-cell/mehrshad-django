@@ -1,4 +1,5 @@
 from django.contrib.auth.decorators import login_required
+from django.db.models import F
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
@@ -20,8 +21,7 @@ def cart_add(request, product_id):
     product = get_object_or_404(Product, pk=product_id)
     item, created = CartItem.objects.get_or_create(user=request.user, product=product)
     if not created:
-        item.quantity += 1
-        item.save(update_fields=['quantity'])
+        CartItem.objects.filter(pk=item.pk).update(quantity=F('quantity') + 1)
     return redirect('cart')
 
 

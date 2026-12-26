@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}فروشگاه{% endblock %}
+{% block title %}{{ site_settings.site_name }}{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/products.css' %}">
@@ -11,7 +11,7 @@
 
 {% block content %}
 <div class="container">
-    <h1 class="page-title">فروشگاه</h1>
+    <h1 class="page-title">{{ site_settings.site_name }}</h1>
     {% if products %}
     <h2 class="section-title">محصولات</h2>
     <div class="swiper mySwiper">

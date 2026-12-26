@@ -316,8 +316,8 @@ body {
 
 .remove-btn {
     background: none;
-    border: 1px solid #f3c2c2;
-    color: #b91c1c;
+    border: 1px solid color-mix(in srgb, #e0245e 45%, transparent);
+    color: #e0245e;
     border-radius: 10px;
     padding: 8px 14px;
     cursor: pointer;
