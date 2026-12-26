@@ -4,9 +4,7 @@ from .models import Product
 
 
 def product_list(request):
-    products = Product.objects.all()
-    for product in products:
-        print(product.name, product.price, product.description)
+    products = Product.objects.all().order_by('-id')
     return render(request, 'products/product_list.html', {'products': products})
 
 
