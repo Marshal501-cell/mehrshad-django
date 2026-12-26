@@ -16,6 +16,16 @@
                 <a href="{% url 'home' %}">خانه</a>
                 <a href="{% url 'product_list' %}">محصولات</a>
                 <a href="{% url 'contact' %}">تماس با ما</a>
+                {% if user.is_authenticated %}
+                <a href="{% url 'like_list' %}">علاقه‌مندی‌ها</a>
+                <a href="{% url 'cart' %}">سبد خرید</a>
+                <form class="nav-logout" method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit">خروج</button>
+                </form>
+                {% else %}
+                <a href="{% url 'contact' %}">ورود</a>
+                {% endif %}
             </div>
         </nav>
     </header>

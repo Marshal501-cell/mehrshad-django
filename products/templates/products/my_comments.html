@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}کامنت‌های من{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/products.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="page-title">کامنت‌های من</h1>
+    {% if comments %}
+    <div class="comment-list">
+        {% for comment in comments %}
+        <div class="comment">
+            <div class="comment-head">
+                <a class="comment-user" href="{% url 'product_detail' comment.product.pk %}">{{ comment.product.name }}</a>
+                <span class="comment-date">{{ comment.created_at|date:"Y/m/d H:i" }}</span>
+            </div>
+            <p>{{ comment.text|linebreaksbr }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty">هنوز کامنتی ثبت نکرده‌اید.</p>
+    {% endif %}
+</div>
+{% endblock %}

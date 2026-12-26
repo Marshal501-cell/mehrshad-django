@@ -13,17 +13,33 @@
     {% if products %}
     <div class="product-grid">
         {% for product in products %}
-        <a class="card" href="{% url 'product_detail' product.pk %}">
-            {% if product.image %}
-            <img class="card-image" src="{{ product.image.url }}" alt="{{ product.name }}">
-            {% else %}
-            <div class="no-image">بدون عکس</div>
-            {% endif %}
-            <div class="card-body">
-                <h2>{{ product.name }}</h2>
-                <p class="price">{{ product.price }}</p>
+        <div class="card">
+            <a class="card-link" href="{% url 'product_detail' product.pk %}">
+                {% if product.image %}
+                <img class="card-image" src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% else %}
+                <div class="no-image">بدون عکس</div>
+                {% endif %}
+                <div class="card-body">
+                    <h2>{{ product.name }}</h2>
+                    <p class="price">{{ product.price }}</p>
+                </div>
+            </a>
+            <div class="card-actions">
+                <form method="post" action="{% url 'like_add' product.pk %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.path }}">
+                    <button type="submit" class="like-btn{% if product.id in liked_ids %} liked{% endif %}" title="لایک">
+                        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                        <span>{{ product.likes_count }}</span>
+                    </button>
+                </form>
+                <form method="post" action="{% url 'cart_add' product.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="add-cart-btn">افزودن به سبد خرید</button>
+                </form>
             </div>
-        </a>
+        </div>
         {% endfor %}
     </div>
     {% else %}

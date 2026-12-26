@@ -58,6 +58,15 @@
         padding: 0;
         list-style: none;
     }
+    .error-message {
+        background-color: #fde8e8;
+        color: #b91c1c;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 16px;
+        line-height: 1.9;
+        text-align: center;
+    }
 </style>
 {% endblock %}
 
@@ -73,24 +82,33 @@
 
                 <mdui-tab-panel slot="panel" value="login">
                     <h2 class="form-title">خوش آمدید</h2>
-                    <form onsubmit="event.preventDefault();">
+                    {% if login_error %}
+                    <div class="error-message">{{ login_error }}</div>
+                    {% endif %}
+                    <form method="post" action="{% url 'contact' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="form_type" value="login">
+                        <input type="hidden" name="next" value="{{ next_url }}">
                         <mdui-text-field
-                            label="ایمیل یا شماره موبایل"
-                            type="email"
+                            label="نام کاربری یا ایمیل"
+                            name="username"
                             variant="outlined"
                             class="full-width-field"
-                            clearable>
+                            clearable
+                            required>
                         </mdui-text-field>
 
                         <mdui-text-field
                             label="رمز عبور"
+                            name="password"
                             type="password"
                             variant="outlined"
                             class="full-width-field"
-                            toggle-password>
+                            toggle-password
+                            required>
                         </mdui-text-field>
 
-                        <mdui-button variant="filled" class="full-width-btn">ورود</mdui-button>
+                        <mdui-button type="submit" variant="filled" class="full-width-btn">ورود</mdui-button>
                     </form>
                 </mdui-tab-panel>
 

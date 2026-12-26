@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}سبد خرید{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/products.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="page-title">سبد خرید</h1>
+    {% if items %}
+    <div class="cart-list">
+        {% for item in items %}
+        <div class="cart-item">
+            {% if item.product.image %}
+            <img class="cart-image" src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+            {% else %}
+            <div class="cart-image no-image">بدون عکس</div>
+            {% endif %}
+            <div class="cart-info">
+                <a class="cart-name" href="{% url 'product_detail' item.product.pk %}">{{ item.product.name }}</a>
+                <p class="cart-meta">قیمت واحد: {{ item.product.price }} — تعداد: {{ item.quantity }}</p>
+                <p class="price">{{ item.line_total }}</p>
+            </div>
+            <form method="post" action="{% url 'cart_remove' item.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="remove-btn">حذف</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="cart-total">
+        <span>جمع کل:</span>
+        <span class="price">{{ total }}</span>
+    </div>
+    {% else %}
+    <p class="empty">سبد خرید شما خالی است.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -10,6 +10,7 @@ urlpatterns = [
     path('', home, name='home'),
     path('contact/', include('contact.urls')),
     path('products/', include('products.urls')),
+    path('order/', include('order.urls')),
 ]
 
 if settings.DEBUG:

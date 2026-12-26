@@ -45,3 +45,27 @@
 .site-footer p {
     margin: 0;
 }
+
+.nav-links {
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.nav-logout {
+    display: inline;
+    margin: 0;
+}
+
+.nav-logout button {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #6750a4;
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.nav-logout button:hover {
+    text-decoration: underline;
+}

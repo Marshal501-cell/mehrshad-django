@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}علاقه‌مندی‌ها{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/products.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="page-title">محصولات لایک‌شده</h1>
+    {% if likes %}
+    <div class="product-grid">
+        {% for like in likes %}
+        <div class="card">
+            <a class="card-link" href="{% url 'product_detail' like.product.pk %}">
+                {% if like.product.image %}
+                <img class="card-image" src="{{ like.product.image.url }}" alt="{{ like.product.name }}">
+                {% else %}
+                <div class="no-image">بدون عکس</div>
+                {% endif %}
+                <div class="card-body">
+                    <h2>{{ like.product.name }}</h2>
+                    <p class="price">{{ like.product.price }}</p>
+                </div>
+            </a>
+            <div class="card-actions">
+                <form method="post" action="{% url 'cart_add' like.product.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="add-cart-btn">افزودن به سبد خرید</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty">هنوز محصولی را لایک نکرده‌اید.</p>
+    {% endif %}
+</div>
+{% endblock %}

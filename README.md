@@ -7,6 +7,9 @@
 - **صفحه خانه:** نمایش محصولات در سه ردیف اسلایدری (همه محصولات، ارزان‌ترین‌ها، جدیدترین‌ها)
 - **کاتالوگ محصولات:** واکشی همه محصولات از دیتابیس و نمایش در قالب card list
 - **صفحه تک‌محصول:** واکشی اطلاعات محصول با شناسه id خاص و نمایش جزئیات آن
+- **لایک محصول:** ثبت لایک کاربر برای محصول و نمایش لیست محصولات لایک‌شده
+- **سبد خرید:** افزودن محصول به سبد خرید کاربر و نمایش لیست سبد با جمع کل
+- **کامنت روی محصول:** ثبت کامنت کاربر روی محصول و نمایش لیست کامنت‌ها
 - **تماس با ما:** ثبت پیام جدید در جدول `contact` دیتابیس
 - **ثبت‌نام:** ساخت کاربر عادی جدید در جدول `user` دیتابیس (با نام، نام خانوادگی و ایمیل)
 - **پنل ادمین:** درج، ویرایش و حذف محصول در جدول `product` از طریق پنل مدیریت جنگو
@@ -62,6 +65,9 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
 |---|---|
 | خانه | `http://127.0.0.1:8000/` |
 | محصولات | `http://127.0.0.1:8000/products/` |
+| محصولات لایک‌شده | `http://127.0.0.1:8000/products/like/` |
+| کامنت‌های من | `http://127.0.0.1:8000/products/comment/` |
+| سبد خرید | `http://127.0.0.1:8000/order/cart/` |
 | تماس با ما و ثبت‌نام | `http://127.0.0.1:8000/contact/` |
 | پنل ادمین | `http://127.0.0.1:8000/admin/` |
 
@@ -71,7 +77,8 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
 
 - `marshal_site/` — تنظیمات اصلی پروژه (settings، urls)
 - `contact/` — اپ تماس با ما و ثبت‌نام (مدل `ContactMessage`، فرم ثبت‌نام)
-- `products/` — اپ محصولات (مدل `Product`، لیست و جزئیات، ثبت در ادمین)
+- `products/` — اپ محصولات (مدل‌های `Product`، `Like` و `Comment`، لیست و جزئیات، ثبت در ادمین)
+- `order/` — اپ سفارش (مدل `CartItem` سبد خرید)
 - `static/` — فایل‌های CSS و JavaScript
 - `media/` — عکس‌های آپلودشده محصولات
 
@@ -97,6 +104,66 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
 
 - **صفحه کاتالوگ محصولات** (`/products/`): واکشی همه محصولات از جدول `product` و نمایش در قالب card list؛ هر کارت به صفحه همان محصول لینک دارد و اگر محصولی نباشد پیام خالی بودن نمایش داده می‌شود.
 - **صفحه تک‌محصول** (`/products/<id>/`): واکشی اطلاعات محصول با شناسه id خاص و نمایش نام، قیمت، موجودی، کد انبار، توضیحات و عکس آن؛ برای id ناموجود صفحه 404 نمایش داده می‌شود.
+
+### نسخه ۴ (v4.0)
+
+سبد خرید، لایک و کامنت؛ برای هر مورد عملیات درج و نمایش لیست با مدل جداگانه انجام می‌شود و تصمیم کاربر با فرم POST به دیتابیس بک‌اند منتقل می‌شود:
+
+- **لایک محصول** (مدل `Like` در اپ `products`): درج لایک با مسیر `/products/like/<id>/` و نمایش لیست محصولات لایک‌شده کاربر در `/products/like/`
+- **سبد خرید** (مدل `CartItem` در اپ `order`): درج محصول در سبد با مسیر `/order/cart/<id>/` و نمایش لیست سبد خرید در `/order/cart/`؛ افزودن دوباره همان محصول تعدادش را زیاد می‌کند.
+- **کامنت روی محصول** (مدل `Comment` در اپ `products`): درج کامنت با مسیر `/products/comment/<id>/` و نمایش لیست کامنت‌ها زیر همان محصول و در صفحه کامنت‌های من `/products/comment/`
+
+برای این سه قابلیت کاربر باید وارد حسابش شده باشد؛ فرم ورود (نام کاربری یا ایمیل و رمز عبور) و خروج هم در همین نسخه کامل شد.
+
+نمودار ERD این بخش:
+
+```mermaid
+erDiagram
+    auth_user ||--o{ products_like : "likes"
+    products_product ||--o{ products_like : "is liked"
+    auth_user ||--o{ order_cartitem : "has in cart"
+    products_product ||--o{ order_cartitem : "is in cart"
+    auth_user ||--o{ products_comment : "writes"
+    products_product ||--o{ products_comment : "has comments"
+
+    auth_user {
+        int id PK
+        string username
+        string email
+        string password
+        string first_name
+        string last_name
+    }
+    products_product {
+        int id PK
+        string name
+        decimal price
+        int stock
+        string code
+        text description
+        string image
+    }
+    products_like {
+        int id PK
+        int user_id FK
+        int product_id FK
+        datetime created_at
+    }
+    order_cartitem {
+        int id PK
+        int user_id FK
+        int product_id FK
+        int quantity
+        datetime created_at
+    }
+    products_comment {
+        int id PK
+        int user_id FK
+        int product_id FK
+        text text
+        datetime created_at
+    }
+```
 
 ### نسخه‌های بعدی
 

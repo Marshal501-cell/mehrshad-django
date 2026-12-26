@@ -28,6 +28,48 @@
             <span class="field-label">توضیحات</span>
             <p>{{ product.description|linebreaksbr }}</p>
         </div>
+        <div class="detail-actions">
+            <form method="post" action="{% url 'like_add' product.pk %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.path }}">
+                <button type="submit" class="like-btn{% if user_liked %} liked{% endif %}" title="لایک">
+                    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    <span>{{ product.likes_count }}</span>
+                </button>
+            </form>
+            <form method="post" action="{% url 'cart_add' product.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="add-cart-btn">افزودن به سبد خرید</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="detail-card comments-card">
+        <h2 class="comments-title">کامنت‌ها</h2>
+        {% if user.is_authenticated %}
+        <form class="comment-form" method="post" action="{% url 'comment_add' product.pk %}">
+            {% csrf_token %}
+            <textarea name="text" rows="3" placeholder="کامنت شما درباره این محصول..." required></textarea>
+            <button type="submit" class="add-cart-btn">ثبت کامنت</button>
+        </form>
+        {% else %}
+        <p class="empty">برای ثبت کامنت اول <a href="{% url 'contact' %}?next={{ request.path }}">وارد شوید</a>.</p>
+        {% endif %}
+        {% if comments %}
+        <div class="comment-list">
+            {% for comment in comments %}
+            <div class="comment">
+                <div class="comment-head">
+                    <span class="comment-user">{{ comment.user.username }}</span>
+                    <span class="comment-date">{{ comment.created_at|date:"Y/m/d H:i" }}</span>
+                </div>
+                <p>{{ comment.text|linebreaksbr }}</p>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="empty">هنوز کامنتی برای این محصول ثبت نشده است.</p>
+        {% endif %}
     </div>
 </div>
 {% endblock %}
