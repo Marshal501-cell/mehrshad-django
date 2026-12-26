@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}محصولات{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/products.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="page-title">محصولات</h1>
+    {% if products %}
+    <div class="product-grid">
+        {% for product in products %}
+        <a class="card" href="{% url 'product_detail' product.pk %}">
+            {% if product.image %}
+            <img class="card-image" src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+            <div class="no-image">بدون عکس</div>
+            {% endif %}
+            <div class="card-body">
+                <h2>{{ product.name }}</h2>
+                <p class="price">{{ product.price }}</p>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty">هنوز محصولی نیست.</p>
+    {% endif %}
+</div>
+{% endblock %}

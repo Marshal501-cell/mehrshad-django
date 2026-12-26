@@ -1,0 +1,152 @@
+body {
+    font-family: Tahoma, sans-serif;
+    background-color: #f7f9fc;
+    color: #1f2937;
+    margin: 0;
+    padding: 24px 16px;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.page-title {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 8px 0 24px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+@media (max-width: 720px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card {
+    display: block;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    overflow: hidden;
+    text-decoration: none;
+    color: #1f2937;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.card-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    background-color: #e5e7eb;
+}
+
+.no-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background-color: #e5e7eb;
+    color: #9ca3af;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-body {
+    padding: 14px 16px 16px;
+}
+
+.card-body h2 {
+    font-size: 18px;
+    margin: 0 0 8px;
+}
+
+.price {
+    font-size: 18px;
+    font-weight: 700;
+    color: #6750a4;
+    margin: 0;
+}
+
+.empty {
+    text-align: center;
+    color: #6b7280;
+    padding: 48px 0;
+}
+
+.detail-card {
+    max-width: 720px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.back-link {
+    display: inline-block;
+    color: #6750a4;
+    text-decoration: none;
+    margin-bottom: 16px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.detail-image {
+    width: 100%;
+    max-height: 360px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.detail-card h1 {
+    font-size: 24px;
+    margin: 0 0 12px;
+}
+
+.detail-price {
+    font-size: 22px;
+    font-weight: 700;
+    color: #6750a4;
+    margin: 0 0 16px;
+}
+
+.field {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid #f0f0f0;
+    line-height: 1.8;
+}
+
+.field-label {
+    color: #6b7280;
+    min-width: 80px;
+}
+
+.field p {
+    margin: 0;
+}

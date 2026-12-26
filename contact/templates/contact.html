@@ -1,0 +1,251 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}ورود | ثبت‌نام{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/mdui.css' %}">
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: #f7f9fc;
+    }
+    .auth-page {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+    .auth-container {
+        width: 100%;
+        max-width: 450px;
+        padding: 20px;
+    }
+    .form-card {
+        padding: 32px;
+        border-radius: 16px;
+        background-color: #ffffff;
+    }
+    .form-title {
+        text-align: center;
+        margin-bottom: 24px;
+        font-weight: 700;
+        color: #1f2937;
+    }
+    .full-width-field {
+        width: 100%;
+        margin-bottom: 16px;
+    }
+    .full-width-btn {
+        width: 100%;
+        margin-top: 8px;
+    }
+    .success-message {
+        background-color: #d4edda;
+        color: #155724;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 16px;
+        line-height: 1.9;
+        text-align: center;
+    }
+    .errorlist {
+        color: #b91c1c;
+        font-size: 14px;
+        line-height: 1.8;
+        margin: 0 0 8px;
+        padding: 0;
+        list-style: none;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="auth-container">
+        <mdui-card variant="elevated" class="form-card">
+
+            <mdui-tabs value="{{ active_tab }}" full-width>
+                <mdui-tab value="login">ورود به حساب</mdui-tab>
+                <mdui-tab value="register">ثبت‌نام</mdui-tab>
+                <mdui-tab value="contact">تماس با ما</mdui-tab>
+
+                <mdui-tab-panel slot="panel" value="login">
+                    <h2 class="form-title">خوش آمدید</h2>
+                    <form onsubmit="event.preventDefault();">
+                        <mdui-text-field
+                            label="ایمیل یا شماره موبایل"
+                            type="email"
+                            variant="outlined"
+                            class="full-width-field"
+                            clearable>
+                        </mdui-text-field>
+
+                        <mdui-text-field
+                            label="رمز عبور"
+                            type="password"
+                            variant="outlined"
+                            class="full-width-field"
+                            toggle-password>
+                        </mdui-text-field>
+
+                        <mdui-button variant="filled" class="full-width-btn">ورود</mdui-button>
+                    </form>
+                </mdui-tab-panel>
+
+                <mdui-tab-panel slot="panel" value="register">
+                    <h2 class="form-title">ایجاد حساب جدید</h2>
+                    {% if register_form.non_field_errors %}
+                    {{ register_form.non_field_errors }}
+                    {% endif %}
+                    {% if registered %}
+                    <div class="success-message">
+                        حساب کاربری شما با موفقیت ساخته شد. حالا می‌توانید وارد شوید.
+                    </div>
+                    {% endif %}
+                    <form method="post" action="{% url 'contact' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="form_type" value="register">
+                        <mdui-text-field
+                            label="نام کاربری"
+                            name="{{ register_form.username.html_name }}"
+                            value="{{ register_form.username.value|default:'' }}"
+                            variant="outlined"
+                            class="full-width-field"
+                            clearable
+                            required>
+                        </mdui-text-field>
+                        {{ register_form.username.errors }}
+                        <mdui-text-field
+                            label="نام"
+                            name="{{ register_form.first_name.html_name }}"
+                            value="{{ register_form.first_name.value|default:'' }}"
+                            variant="outlined"
+                            class="full-width-field"
+                            clearable
+                            required>
+                        </mdui-text-field>
+                        {{ register_form.first_name.errors }}
+                        <mdui-text-field
+                            label="نام خانوادگی"
+                            name="{{ register_form.last_name.html_name }}"
+                            value="{{ register_form.last_name.value|default:'' }}"
+                            variant="outlined"
+                            class="full-width-field"
+                            clearable
+                            required>
+                        </mdui-text-field>
+                        {{ register_form.last_name.errors }}
+                        <mdui-text-field
+                            label="ایمیل"
+                            name="{{ register_form.email.html_name }}"
+                            value="{{ register_form.email.value|default:'' }}"
+                            type="email"
+                            variant="outlined"
+                            class="full-width-field"
+                            clearable
+                            required>
+                        </mdui-text-field>
+                        {{ register_form.email.errors }}
+                        <mdui-text-field
+                            label="رمز عبور"
+                            name="{{ register_form.password1.html_name }}"
+                            type="password"
+                            variant="outlined"
+                            class="full-width-field"
+                            clearable
+                            required
+                            toggle-password>
+                        </mdui-text-field>
+                        {{ register_form.password1.errors }}
+                        <mdui-text-field
+                            label="تکرار رمز عبور"
+                            name="{{ register_form.password2.html_name }}"
+                            type="password"
+                            variant="outlined"
+                            class="full-width-field"
+                            clearable
+                            required
+                            toggle-password>
+                        </mdui-text-field>
+                        {{ register_form.password2.errors }}
+                        <mdui-button variant="filled" class="full-width-btn" type="submit">ثبت‌نام</mdui-button>
+                    </form>
+                </mdui-tab-panel>
+
+                <mdui-tab-panel slot="panel" value="contact">
+                    <h2 class="form-title">تماس با ما</h2>
+                    {% if submitted %}
+                    <div class="success-message">
+                        اطلاعات شما با موفقیت ثبت شد.
+                    </div>
+                    {% endif %}
+                    <form method="post" action="/contact/">
+                        {% csrf_token %}
+                        <mdui-text-field
+                            label="نام"
+                            name="first_name"
+                            variant="outlined"
+                            class="full-width-field"
+                            clearable
+                            required>
+                        </mdui-text-field>
+
+                        <mdui-text-field
+                            label="نام خانوادگی"
+                            name="last_name"
+                            variant="outlined"
+                            class="full-width-field"
+                            clearable
+                            required>
+                        </mdui-text-field>
+
+                        <mdui-text-field
+                            label="ایمیل"
+                            name="email"
+                            type="email"
+                            variant="outlined"
+                            class="full-width-field"
+                            clearable
+                            required>
+                        </mdui-text-field>
+
+                        <mdui-text-field
+                            label="شماره موبایل"
+                            name="phone"
+                            type="tel"
+                            inputmode="tel"
+                            pattern="09[0-9]{9}"
+                            maxlength="11"
+                            helper="مثال: 09123456789"
+                            variant="outlined"
+                            class="full-width-field"
+                            clearable
+                            required>
+                        </mdui-text-field>
+
+                        <mdui-text-field
+                            label="پیشنهاد یا متن پیام"
+                            name="message"
+                            rows="3"
+                            autosize
+                            variant="outlined"
+                            class="full-width-field"
+                            clearable
+                            required>
+                        </mdui-text-field>
+
+                        <mdui-button variant="filled" class="full-width-btn" type="submit">ارسال پیام</mdui-button>
+                    </form>
+                </mdui-tab-panel>
+            </mdui-tabs>
+
+        </mdui-card>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/mdui.global.js' %}"></script>
+{% endblock %}

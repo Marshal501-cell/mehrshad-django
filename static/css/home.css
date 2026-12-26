@@ -1,0 +1,45 @@
+.section-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 36px 0 16px;
+}
+
+.mySwiper {
+    width: 100%;
+    padding-bottom: 32px;
+}
+
+.mySwiper .swiper-slide {
+    height: auto;
+    display: flex;
+}
+
+.mySwiper .card {
+    flex: 1 1 auto;
+}
+
+.mySwiper .card-image,
+.mySwiper .no-image {
+    aspect-ratio: 16 / 10;
+}
+
+.mySwiper .swiper-button-next,
+.mySwiper .swiper-button-prev {
+    color: #6750a4;
+    top: calc(50% - 16px);
+}
+
+.mySwiper .swiper-pagination-bullet-active {
+    background: #6750a4;
+}
+
+.more-link {
+    display: inline-block;
+    margin-top: 16px;
+    color: #6750a4;
+    text-decoration: none;
+}
+
+.more-link:hover {
+    text-decoration: underline;
+}

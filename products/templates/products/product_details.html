@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/products.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="detail-card">
+        <a class="back-link" href="{% url 'product_list' %}">بازگشت به محصولات</a>
+        {% if product.image %}
+        <img class="detail-image" src="{{ product.image.url }}" alt="{{ product.name }}">
+        {% endif %}
+        <h1>{{ product.name }}</h1>
+        <p class="detail-price">{{ product.price }}</p>
+        <div class="field">
+            <span class="field-label">موجودی</span>
+            <span>{{ product.stock }}</span>
+        </div>
+        <div class="field">
+            <span class="field-label">کد انبار</span>
+            <span>{{ product.code }}</span>
+        </div>
+        <div class="field">
+            <span class="field-label">توضیحات</span>
+            <p>{{ product.description|linebreaksbr }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}فروشگاه{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header class="site-header">
+        <nav class="top-nav">
+            <a class="brand" href="{% url 'home' %}">فروشگاه</a>
+            <div class="nav-links">
+                <a href="{% url 'home' %}">خانه</a>
+                <a href="{% url 'product_list' %}">محصولات</a>
+                <a href="{% url 'contact' %}">تماس با ما</a>
+            </div>
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <p>فروشگاه — همه حقوق محفوظ است.</p>
+    </footer>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
