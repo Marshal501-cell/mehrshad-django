@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}شخصی‌سازی ظاهر{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/products.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="page-title">شخصی‌سازی ظاهر</h1>
+    <div class="settings-card">
+        <p class="settings-intro">این تنظیمات فقط برای نمایش سایت به خودتان است و روی بقیه کاربران اثری ندارد. هر مورد را که روی «مثل تنظیمات سایت» بگذارید، از تنظیمات ادمین پیروی می‌کند.</p>
+        {% if saved %}
+        <div class="success-banner">تنظیمات ظاهری شما ذخیره شد.</div>
+        {% endif %}
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-row">
+                <label for="{{ form.theme.id_for_label }}">تم نمایشی</label>
+                {{ form.theme }}
+            </div>
+            <div class="form-row">
+                <label for="{{ form.font_size.id_for_label }}">اندازه فونت</label>
+                {{ form.font_size }}
+            </div>
+            <div class="form-row">
+                <label for="{{ form.primary_color.id_for_label }}">رنگ قالب</label>
+                <span class="color-row">
+                    {{ form.primary_color }}
+                    <label class="checkbox-label">{{ form.use_site_color }} استفاده از رنگ سایت</label>
+                </span>
+            </div>
+            <div class="form-row">
+                <label for="{{ form.font_family.id_for_label }}">فونت</label>
+                {{ form.font_family }}
+            </div>
+            {% if form.errors %}
+            <p class="empty">لطفاً مقادیر فرم را بررسی کنید.</p>
+            {% endif %}
+            <div class="settings-actions">
+                <button type="submit" class="add-cart-btn">ذخیره تنظیمات</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

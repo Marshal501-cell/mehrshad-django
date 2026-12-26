@@ -1,17 +1,37 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl"{% if appearance.theme == 'dark' %} class="mdui-theme-dark"{% endif %}>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}فروشگاه{% endblock %}</title>
+    <title>{% block title %}{{ site_settings.site_name }}{% endblock %}</title>
+    {% if site_settings.favicon %}
+    <link rel="icon" href="{{ site_settings.favicon.url }}">
+    {% endif %}
+    <style>
+        :root {
+            --primary: {{ appearance.primary_color }};
+            --font-family: {{ appearance.font_stack }};
+            --font-scale: {{ appearance.font_scale }};
+        }
+    </style>
     <link rel="stylesheet" href="{% static 'css/base.css' %}">
     {% block extra_css %}{% endblock %}
 </head>
-<body>
+<body class="theme-{{ appearance.theme }}">
     <header class="site-header">
         <nav class="top-nav">
-            <a class="brand" href="{% url 'home' %}">فروشگاه</a>
+            <a class="brand" href="{% url 'home' %}">
+                {% if site_settings.logo %}
+                <img class="brand-logo" src="{{ site_settings.logo.url }}" alt="{{ site_settings.site_name }}">
+                {% endif %}
+                <span class="brand-text">
+                    <span class="brand-name">{{ site_settings.site_name }}</span>
+                    {% if site_settings.slogan %}
+                    <span class="brand-slogan">{{ site_settings.slogan }}</span>
+                    {% endif %}
+                </span>
+            </a>
             <div class="nav-links">
                 <a href="{% url 'home' %}">خانه</a>
                 <a href="{% url 'product_list' %}">محصولات</a>
@@ -19,6 +39,7 @@
                 {% if user.is_authenticated %}
                 <a href="{% url 'like_list' %}">علاقه‌مندی‌ها</a>
                 <a href="{% url 'cart' %}">سبد خرید</a>
+                <a href="{% url 'personalize' %}">شخصی‌سازی ظاهر</a>
                 <form class="nav-logout" method="post" action="{% url 'logout' %}">
                     {% csrf_token %}
                     <button type="submit">خروج</button>
@@ -33,7 +54,7 @@
         {% block content %}{% endblock %}
     </main>
     <footer class="site-footer">
-        <p>فروشگاه — همه حقوق محفوظ است.</p>
+        <p>{{ site_settings.site_name }}{% if site_settings.slogan %} — {{ site_settings.slogan }}{% endif %}</p>
     </footer>
     {% block extra_js %}{% endblock %}
 </body>

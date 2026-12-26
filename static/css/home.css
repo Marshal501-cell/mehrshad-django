@@ -1,5 +1,5 @@
 .section-title {
-    font-size: 22px;
+    font-size: calc(22px * var(--font-scale, 1));
     font-weight: 700;
     margin: 36px 0 16px;
 }
@@ -25,18 +25,18 @@
 
 .mySwiper .swiper-button-next,
 .mySwiper .swiper-button-prev {
-    color: #6750a4;
+    color: var(--primary);
     top: calc(50% - 16px);
 }
 
 .mySwiper .swiper-pagination-bullet-active {
-    background: #6750a4;
+    background: var(--primary);
 }
 
 .more-link {
     display: inline-block;
     margin-top: 16px;
-    color: #6750a4;
+    color: var(--primary);
     text-decoration: none;
 }
 
